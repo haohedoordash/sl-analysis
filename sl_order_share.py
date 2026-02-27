@@ -5,8 +5,6 @@ Computes the ratio of ad-attributed orders to total orders per day
 using DIMENSION_DELIVERIES and FACT_ADS_SL_ATTRIBUTIONS.
 """
 
-import os
-
 import snowflake.connector
 import pandas as pd
 
@@ -31,10 +29,9 @@ ORDER BY 1, 2
 
 def get_snowflake_connection():
     return snowflake.connector.connect(
-        user=os.environ["SNOWFLAKE_USER"],
-        password=os.environ.get("SNOWFLAKE_PASSWORD", ""),
-        account=os.environ["SNOWFLAKE_ACCOUNT"],
-        authenticator=os.environ.get("SNOWFLAKE_AUTHENTICATOR", "externalbrowser"),
+        user="HAO.HE",
+        account="DOORDASH",
+        authenticator="externalbrowser",
     )
 
 
